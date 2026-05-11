@@ -1,0 +1,435 @@
+/* Common colors and reusable values */
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1e3a8a;
+  --accent: #f59e0b;
+  --ink: #172033;
+  --muted: #687386;
+  --surface: #ffffff;
+  --soft: #f4f8fb;
+  --danger: #dc3545;
+  --success: #198754;
+  --radius: 0.75rem;
+  --shadow: 0 1.5rem 3rem rgba(23, 32, 51, 0.16);
+}
+
+
+* {
+  box-sizing: border-box;
+}
+
+/* Basic page styling */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  background: var(--soft);
+}
+
+/* Link styling */
+a {
+  color: var(--primary-dark);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+/* Main background for signup and signin pages */
+.auth-page {
+  min-height: 100vh;
+  background:
+    linear-gradient(135deg, rgba(15, 23, 42, 0.82), rgba(37, 99, 235, 0.72)),
+    url("../Images/samplpic1.jpg") center/cover;
+}
+
+/* Slightly darker background overlay for signin page */
+.signin-bg {
+  background:
+    linear-gradient(135deg, rgba(15, 23, 42, 0.86), rgba(37, 99, 235, 0.66)),
+    url("../Images/samplpic1.jpg") center/cover;
+}
+
+/* White form card used on both auth pages */
+.auth-card {
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: var(--radius);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.auth-card h1,
+.auth-card h2 {
+  font-size: clamp(1.7rem, 4vw, 2.25rem);
+  font-weight: 800;
+  color: var(--ink);
+}
+
+/* logo area inside the form card */
+.auth-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e8eef5;
+}
+
+.auth-logo-icon,
+.auth-logo-img {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.8rem;
+}
+
+.auth-logo-icon {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #ffffff;
+  font-size: 1.45rem;
+}
+
+.auth-logo-img {
+  object-fit: cover;
+}
+
+.auth-logo strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1.35rem;
+  line-height: 1.1;
+}
+
+.auth-logo span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* Small headings used above form and brand titles */
+.form-kicker,
+.brand-eyebrow {
+  display: inline-block;
+  margin-bottom: 0.45rem;
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08rem;
+  text-transform: uppercase;
+}
+
+
+.brand-panel {
+  color: #ffffff;
+  padding: 2rem;
+}
+
+.brand-panel h1,
+.brand-panel h2 {
+  max-width: 36rem;
+  font-size: clamp(2.4rem, 5vw, 4.1rem);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.brand-panel p {
+  max-width: 31rem;
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.brand-mark,
+.brand-logo-img,
+.mobile-brand {
+  width: 4rem;
+  height: 4rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--primary);
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.brand-logo-img {
+  object-fit: cover;
+  padding: 0.2rem;
+}
+
+.mobile-brand {
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 0;
+  background: rgba(37, 99, 235, 0.1);
+}
+
+/* Small feature list shown on the signin page */
+.feature-list {
+  max-width: 30rem;
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.feature-list div {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.94);
+  font-weight: 700;
+  backdrop-filter: blur(0.6rem);
+}
+
+.feature-list i {
+  color: #facc15;
+}
+
+
+.travel-preview {
+  margin-top: 2rem;
+  max-width: 28rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(0.75rem);
+}
+
+.travel-preview span {
+  display: block;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 0.9rem;
+}
+
+.travel-preview strong {
+  display: block;
+  font-size: 1.2rem;
+}
+
+/* Form controls and password toggle button styling */
+.form-label {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.form-control {
+  min-height: 3rem;
+  border-radius: 0.55rem;
+}
+
+.input-group .form-control {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.toggle-password {
+  min-width: 3.25rem;
+  border-top-right-radius: 0.55rem;
+  border-bottom-right-radius: 0.55rem;
+}
+
+.auth-submit {
+  min-height: 3rem;
+  border-radius: 0.55rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border: 0;
+}
+
+/* Inline validation message styling */
+.error-message {
+  min-height: 1.25rem;
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--danger);
+  font-size: 0.88rem;
+}
+
+/* Green border for valid input fields */
+.form-control.is-valid {
+  border-color: var(--success);
+}
+
+/* Red border for invalid input fields */
+.form-control.is-invalid {
+  border-color: var(--danger);
+}
+
+/* Header and footer for tourist landing page */
+.site-header,
+.site-footer {
+  background: #102033;
+  color: #ffffff;
+}
+
+.nav-logo {
+  width: 2rem;
+  height: 2rem;
+  margin-right: 0.55rem;
+  border-radius: 0.45rem;
+  vertical-align: middle;
+}
+
+.site-footer {
+  padding: 1.5rem 0;
+}
+
+.site-footer a {
+  color: #ffffff;
+}
+
+/* Main hero section of tourist landing page */
+.hero-section {
+  padding: clamp(4rem, 9vw, 7rem) 0;
+  color: #ffffff;
+  background:
+    linear-gradient(135deg, rgba(13, 110, 253, 0.88), rgba(16, 32, 51, 0.74)),
+    url("../Images/samplpic1.jpg") center/cover;
+}
+
+/* Reusable section heading styles */
+.hero-kicker,
+.section-title span {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  color: var(--accent);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08rem;
+  font-size: 0.85rem;
+}
+
+.hero-section h1 {
+  max-width: 46rem;
+  font-size: clamp(2.3rem, 7vw, 5rem);
+  font-weight: 800;
+  line-height: 1.02;
+}
+
+.hero-section p {
+  max-width: 38rem;
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* Cards used on the tourist landing page */
+.hero-image-card,
+.destination-card,
+.package-tile {
+  border-radius: var(--radius);
+  background: #ffffff;
+  box-shadow: var(--shadow);
+}
+
+.hero-image-card {
+  padding: 2rem;
+  color: var(--ink);
+}
+
+.hero-card-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 0.65rem;
+  margin-bottom: 1.25rem;
+}
+
+.section-title {
+  margin-bottom: 2rem;
+}
+
+.section-title h2 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 800;
+}
+
+/* Destination card layout */
+.destination-card {
+  height: 100%;
+  padding: 1.5rem;
+  border: 1px solid #e8eef5;
+}
+
+.destination-card i {
+  font-size: 2.5rem;
+  color: var(--primary);
+}
+
+.destination-card h3 {
+  margin-top: 1rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.destination-card p {
+  color: var(--muted);
+}
+
+/* Package section styling */
+.packages-section {
+  background: #eaf4f2;
+}
+
+.package-tile {
+  padding: 1.25rem;
+  font-weight: 800;
+  border-left: 0.35rem solid var(--accent);
+}
+
+/* Mobile responsive styles */
+@media (max-width: 768px) {
+  .auth-page {
+    background-position: center;
+  }
+
+  .auth-card {
+    padding: 1.25rem;
+  }
+
+  .auth-logo {
+    justify-content: center;
+    text-align: left;
+  }
+
+  .form-control,
+  .auth-submit {
+    min-height: 2.85rem;
+  }
+
+  .hero-section {
+    text-align: center;
+  }
+}
+
+/* Tablet responsive styles */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .auth-card {
+    padding: 2rem;
+  }
+
+  .hero-section h1 {
+    max-width: 40rem;
+  }
+}
+
+/* Desktop responsive styles */
+@media (min-width: 1025px) {
+  .auth-card {
+    max-width: 34rem;
+    margin-left: auto;
+  }
+
+  .signin-bg .auth-card {
+    margin-right: auto;
+    margin-left: 0;
+  }
+}
